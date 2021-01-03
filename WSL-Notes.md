@@ -1,0 +1,338 @@
+## Install WSL2
+https://docs.microsoft.com/en-us/windows/wsl/install-win10#step-4---download-the-linux-kernel-update-package
+
+```cmd
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+# Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform -NoRestart
+wsl --set-default-version 2
+# Convert Ubuntu on WSL 1 to WSL 2
+wsl.exe --set-version Ubuntu 2
+```
+https://docs.microsoft.com/en-us/windows/wsl/wsl-config#set-wsl-launch-settings
+https://medium.com/@gulfsteve/hacking-with-wsl2-ede3e649e08d
+https://github.com/shayne/wsl2-hacks
+
+## SSH  
+```bash
+# Copy pub key
+ssh-copy-id -i ~/.ssh/other_key.pub user@remote-host
+# OR
+cat ~/.ssh/id_rsa.pub | ssh user@hostname 'cat >> .ssh/authorized_keys'
+# Agent
+eval $(ssh-agent -s)
+ssh-add — < ~/.ssh/other_key
+```
+---
+## PowerShell 
+
+```bash
+wget https://github.com/PowerShell/PowerShell/releases/download/v7.0.0/powershell-7.0.0-linux-x64.tar.gz
+rm -fr ~/powershell
+mkdir ~/powershell
+tar zxvf ~/powershell-7.0.0-linux-x64.tar.gz -C ~/powershell/
+sudo ln -s ~/powershell/pwsh /usr/bin/pwsh
+sudo ln -s ~/powershell/pwsh /usr/local/bin/powershell
+```
+```bash
+sudo vim /etc/ssh/sshd_config
+sudo echo 'Subsystem powershell /usr/bin/pwsh -sshs -NoLogo -NoProfile' >> /etc/ssh/sshd_config
+'Subsystem powershell /usr/bin/pwsh -sshs -NoLogo -NoProfile' | sudo tee -a /etc/ssh/sshd_config
+echo 'Subsystem powershell /usr/bin/pwsh -sshs -NoLogo -NoProfile' | sudo tee -a /etc/ssh/sshd_config
+sudo vim /etc/ssh/sshd_config
+sudo service sshd restart
+```
+## Automatically Configuring WSL
+
+[Windows Command Line Tools For Developers](https://blogs.msdn.microsoft.com/commandline/)
+
+[Automatically Configuring WSL](https://blogs.msdn.microsoft.com/commandline/2018/02/07/automatically-configuring-wsl/)
+
+[The Windows Subsystem for Linux Guide](http://wsl-guide.org/en/latest/)
+***
+## Server Install
+[install-on-server](https://docs.microsoft.com/en-us/windows/wsl/install-on-server)
+
+[wsl-install-manual](https://docs.microsoft.com/en-us/windows/wsl/install-manual)
+
+[Forum on Install Location](https://github.com/Microsoft/WSL/issues/449)
+
+[Interesting Windows Setup Scripts](https://github.com/zloeber/WindowsSetupScripts/tree/master/Scripts)
+
+[AutoMount VHDX](https://www.mysysadmintips.com/windows/clients/408-automatically-attach-virtual-hard-disk-vhd-on-system-startup)
+
+```
+select vdisk file="D:\Distros\Ubuntu.18.4.vhdx"
+attach vdisk
+assign mount="C:\Distros\Ubuntu.18.04"
+```
+## Enable Feature
+Open PowerShell as Administrator and run:
+```posh
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux
+```
+***
+## Updating Packages in WSL
+Because WSL uses a standard Ubuntu installation, upgrading your packages should look very familiar:
+```bash
+$ sudo apt-get update
+$ sudo apt-get upgrade
+```
+## Updating the Ubuntu OS
+You can aso upgrade to the latest version of Ubuntu with the following command (caution, this will take quite some time)!:
+```bash
+$ sudo -S apt-mark hold procps strace sudo
+$ sudo -S env RELEASE_UPGRADER_NO_SCREEN=1 do-release-upgrade
+```
+***
+## Common Gotchas
+#### VIM Arrow Keys Don’t Work
+You may notice that by default, VIM’s arrow keys don’t work on your computer. To fix this, add the following to your _~/.vimrc_:
+```bash
+$ cat ~/.vimrc
+set term=builtin_ansi
+```
+#### Sudo ‘Unable to Resolve Host’ Warning
+You may notice that every time you run sudo something, your system complains that it cannot resolve it’s own hostname, but then continues on anyway. To fix this annoyance, you need to add your system’s hostname to /etc/hosts:
+```bash
+$ cat /etc/hosts
+127.0.0.1 localhost
+127.0.0.1 nova
+```
+Connecting to the Linux subsystem via SSH
+In order to be able to ssh into your Linux subsystem instance follow the steps
+```bash
+sudo apt-get remove openssh-server
+sudo apt-get install openssh-server
+sudo nano /etc/ssh/sshd_config and disallow root login by setting PermitRootLogin no
+```
+Then add a line beneath it that says: _AllowUsers yourusername_ and make sure _PasswordAuthentication_ is set to **yes** if you want to login using a password.
+Disable privilege separation by adding/modifying : _UsePrivilegeSeparation_ **no**
+```bash
+sudo service ssh --full-restart
+```
+
+## CONEMU workaround for vim, both local and remote
+
+Make sure ctrl+v isn't bound to paste in conemu
+use ctrl+shift+v or something.
+
+**In *.bashrc*:**
+```bash
+if [ -d /mnt/c/Windows ] || [ $LC_WINDOWS10 ]; then
+  export WINDOWS10=0
+fi
+if [ $WINDOWS10 ]; then
+  export LC_WINDOWS10=$WINDOWS10
+fi
+```
+**In local *.vimrc*:**
+```bash
+let windows10=$WINDOWS10
+if windows10 == '0'
+  set t_ku=(ctrl+v , UP arrow)
+  set t_kd=(ctrl+v , DOWN arrow)
+  set t_kr=(ctrl+v , RIGHT arrow)
+  set t_kl=(ctrl+v , LEFT arrow)
+endif
+```
+In vim, this will appear as **"set t_ku=^[[A"** or something like that.
+With both the bashrc and vimrc changes in place, local and remote vim both have working arrow keys, 
+without breaking arrow keys in non-windows10 shells.
+
+**Ubuntu_Login**
+```
+%windir%\system32\bash.exe -c "sudo /bin/login -p -f UserName" -cur_console:p:/mnt
+```
+**Ubuntu_NoLogin**
+```
+"%windir%\system32\bash.exe --login -i" -cur_console:p:/mnt
+```
+***
+## Disable beep on bash 
+
+1. To disable beep of the bash you need to uncomment/add ```set bell-style none``` in your **/etc/inputrc** file.
+
+1. To disable beep of programs like vim (I've tested only with that) you need to create - if it's not already there - a .bash_profile and add ```setterm -blength 0```
+
+1. To disable beep specifically in vim, add ```set visualbell``` to your _.vimrc_ file. 
+***
+## Installation Locations
+
+
+**Pre 1709**
+```dos
+%localappdata%\Lxss
+``` 
+(e.g., _C:\Users\<username>\AppData\Local\Lxss_ )
+
+**From 1709**
+```dos
+%localappdata%\Packages
+``` 
+(e.g. _C:\Users\<username>\AppData\Local\Packages_ )
+
+**For the Ubuntu on Windows app the location is:**
+```dos
+C:\Users\%USERNAME%\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\LocalState\rootfs\
+```
+**Convenience Link**
+```DOS
+mklink /D C:\rootfs C:\Users\root\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu18.04onWindows_79rhkp1fndgsc\LocalState\rootfs
+```
+***
+
+## Management
+
+**From 1709**
+```dos
+PS C:\> wslconfig.exe /l
+Performs administrative operations on Windows Subsystem for Linux
+
+Usage:
+    /l, /list [/all] - Lists registered distributions.
+        /all - Optionally list all distributions, including distributions that
+               are currently being installed or uninstalled.
+    /s, /setdefault <DistributionName> - Sets the specified distribution as the default.
+    /u, /unregister <DistributionName> - Unregisters a distribution.
+```
+
+**Pre 1709**
+```
+PS c:\> lxrun
+Warning: lxrun.exe is only used to configure the legacy Windows Subsystem for Linux distribution.
+Distributions can be installed by visiting the Windows Store:
+https://aka.ms/wslstore
+
+Usage:
+    /install - Installs the subsystem
+        Optional arguments:
+            /y - Do not prompt user to accept or create a subsystem user
+    /uninstall - Uninstalls the subsystem
+        Optional arguments:
+            /full - Perform a full uninstall
+            /y - Do not prompt user to confirm
+    /setdefaultuser - Sets the default subsystem user. If the user account does not exist it will be created.
+        Optional arguments:
+            username - Supply the username
+            /y - If username is supplied, do not prompt to create a password
+```
+***
+
+## Move Profiles 
+
+**Compress**
+```
+tar --exclude=/home/user/folder -czvf user.tar.gz /home/user/
+tar -czvf user.tar.gz /home/user/
+tar -czvf root.tar.gz /root/
+```
+**Decompress**
+```
+tar -xhzvf user.tar.gz -C /
+tar -xhzvf root.tar.gz -C /
+```
+***
+## CONEMU
+
+**With Login**
+```
+%windir%\system32\bash.exe -c "sudo /bin/login -p -f username"  -cur_console:pm:/mnt
+```
+**Without Login**
+```
+%windir%\system32\bash.exe --login -i -cur_console:pm:/mnt
+```
+***
+# Configuration
+
+## wslconfig.exe
+```
+Performs administrative operations on Windows Subsystem for Linux
+
+Usage:
+    /l, /list [/all] - Lists registered distributions.
+        /all - Optionally list all distributions, including distributions that
+               are currently being installed or uninstalled.
+    /s, /setdefault <DistributionName> - Sets the specified distribution as the default.
+    /u, /unregister <DistributionName> - Unregisters a distribution.
+```
+## ubuntu.exe
+```
+Launches or configures a linux distribution.
+
+Usage:
+    <no args>
+      - Launches the distro's default behavior. By default, this launches your default shell.
+
+    run <command line>
+      - Run the given command line in that distro, using the default configuration.
+      - Everything after `run ` is passed to the linux LaunchProcess call.
+
+    config [setting [value]]
+      - Configure certain settings for this distro.
+      - Settings are any of the following (by default)
+        - `--default-user <username>`: Set the default user for this distro to <username>
+
+    clean
+      - Uninstalls the distro. The appx remains on your machine. This can be
+        useful for "factory resetting" your instance. This removes the linux
+        filesystem from the disk, but not the app from your PC, so you don't
+        need to redownload the entire tar.gz again.
+
+    help
+      - Print this usage message.
+```
+### Switch Default user to root ###
+```
+C:\> ubuntu config --default-user root
+```
+***
+
+**Change Directory Colors**
+```bash
+LS_COLORS=$LS_COLORS:'ow=31:tw=31:' ; export LS_COLORS
+```
+[Configuring LSCOLORS](http://www.bigsoft.co.uk/blog/index.php/2008/04/11/configuring-ls_colors)
+***
+## Adding a name server to the auto-generated /etc/resolv.conf
+
+At times it is useful to share your internet connection via ICS (e.g. while tethering and using an RPI at the same time).  Unfortunately WSL does not import the "sharing" interface in /etc/resolv.conf making it difficult to resolve internal addresses (e.g. raspberrypi.mshome.net).  Assuming your internal "sharing" address is the default "192.168.137.1", run this little SED command to correct the issue.
+
+```bash
+sudo sed -i '/#/a nameserver 192.168.137.1' /etc/resolv.conf
+```
+Find the line with the "#" sign and "add" something immediately after. Substitution in place.
+
+While at it, add another domain to the search line:
+
+```bash
+sudo sed -i '/^search/ s/$/ mshome.net/' /etc/resolv.conf
+``` 
+***
+## Mount Drives
+
+To mount a non-fixed H drive:
+```bash
+sudo mkdir /mnt/h
+sudo mount -t drvfs h: /mnt/h
+```
+To Mount a network share:
+```bash
+sudo mount -t drvfs '\\server\share' /mnt/share
+```
+Volumes mounted on empty NTFS folders
+If your system has any volumes that do not have drive letters but are instead mounted on an empty NTFS folder, you are now able to mount those as well. WSL only automounts volumes with drive letters, so up to this change volumes mounted on a directory could not be accessed.
+
+To now mount such a volume in WSL, simply use the path to its mount point:
+```bash
+$ sudo mount -t drvfs 'C:\mountpoint' /mnt/myvolume
+```
+Note that the path you specify must be a mount point; you cannot use an arbitrary directory as the root of a drvfs instance. If you wish to accomplish this, you can already do so using bind mounts.
+
+[WSL Mount](https://blogs.msdn.microsoft.com/wsl/2017/04/18/file-system-improvements-to-the-windows-subsystem-for-linux/)
+***
+## NMAP
+```
+alias nmap='"/mnt/c/Program Files (x86)/Nmap/nmap.exe"'
+```
