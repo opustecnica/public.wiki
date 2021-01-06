@@ -59,3 +59,39 @@ fi
 
 podman exec -it unifi-os /bin/bash /data/ipt-enable-logs.sh && iptables-restore -c < /mnt/data/unifi-os/ipt-save
 ```
+---
+
+## Handle DNS filters after the change of UI
+
+The **enablement** of DNS filters has now been moved to the **Network** section.  Specifically under the column **CONTENT FILTER**.  Unfortunately we have lost the capability to add exceptions and can only select the type of filter.  With a little of CLI we can not only compensate, but improve! :-)
+
+The scripts that control the __personalization__ of the filters can be fount at:
+```bash
+# ls -last /usr/share/ubios-udapi-server/utm/bin/
+total 9
+     0 drwxr-xr-x    2 root     root           125 Dec  3 08:03 .
+     0 drwxr-xr-x    3 root     root            49 Dec  3 07:54 ..
+     1 -rwxr--r--    1 root     root           555 Dec  3 07:54 ubios-dns-filter-blacklist.sh
+     6 -rwxr--r--    1 root     root          6634 Dec  3 07:54 ubios-dns-filter-category.sh
+     1 -rwxr--r--    1 root     root           805 Dec  3 07:54 ubios-dns-filter-whitelist.sh
+```
+The configuration files controlled by these filters can be found at:
+```bash
+# ls -last /run/dnsfilter/
+total 20
+     0 drwxr-xr-x   29 root     root          2520 Jan  6 08:51 ..
+     4 -rw-r--r--    1 root     root           667 Jan  6 08:41 dns-192.168.1.1-white.list
+     0 drwxr-xr-x    2 root     root           160 Jan  6 08:41 .
+     4 -rw-r--r--    1 root     root             6 Dec 18 17:06 dns-192.168.1.1.pid
+     0 -rw-r--r--    1 root     root             0 Dec 18 17:06 dns-192.168.1.1-black.list
+     4 -rw-r--r--    1 root     root           194 Dec 18 17:06 dns-192.168.1.1-conf.conf
+     4 -rw-r--r--    1 root     root            27 Dec 18 17:06 dns-192.168.1.1-resolv.conf
+     4 -rw-r--r--    1 root     root            19 Dec 18 17:06 dnsfilter
+``` 
+To add a domain exception to the white list:
+```bash
+/usr/share/ubios-udapi-server/utm/bin/ubios-dns-filter-whitelist.sh add youtu.be 192.168.1.1
+# Note that this exception is applied to the 192.168.1.0/24 LAN with 192.168.1.1 gateway
+# To apply the exception to any segment, simply omit the third parameter to make the configuration "GLOBAL":
+/usr/share/ubios-udapi-server/utm/bin/ubios-dns-filter-whitelist.sh add youtu.be 
+``` 
