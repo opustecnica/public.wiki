@@ -20,6 +20,8 @@ git clone --depth 1 https://git.zx2c4.com/wireguard-tools
 sudo apt-get install libelf-dev build-essential pkg-config
 sudo apt-get install bison build-essential flex libssl-dev libelf-dev bc
 # Let's build
+cd ~/build/WSL2-Linux-Kernel
+zcat /proc/config.gz > .config
 make -C wireguard-linux-compat/src -j$(nproc)
 sudo make -C wireguard-linux-compat/src install
 make -C wireguard-tools/src -j$(nproc)
