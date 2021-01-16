@@ -66,19 +66,28 @@ sudo ip link set down dev wg0
 1) Create a configuration file in `/etc/wireguard/` (e.g. `sudo vim /etc/wireguard/vpn-xyz.conf`)
 ```bash
 [Interface]
-PrivateKey = ualksfyyawejhaksjdhf....=
-Address = x.x.x.x/32
-DNS = 1.1.1.1, 1.0.0.1
+PrivateKey = ...Q03z8DPHr......=
+Address = 192.168.0.2/32
+DNS = 192.168.0.1
 
 # PostUp = iptables -t nat -A POSTROUTING -o %i -j MASQUERADE
 # PostDown = iptables -t nat -D POSTROUTING -o %i -j MASQUERADE
-PostUp = gateway=$(/sbin/ip route | awk '/default/ { print $3 }'); endpoint="$(wg show %i endpoints | sed -n 's/.*\t\(.*\):.*/\1/p')"; ip route add $endpoint via $gateway
-PreDown = endpoint="$(wg show %i endpoints | sed -n 's/.*\t\(.*\):.*/\1/p')"; ip route del $endpoint
+# Specifically add a route via gateway for the WR server address.  When using the 0.0.0.0/1, 128.0.0.0/1 AllowedIPs
+# PostUp = gateway=$(/sbin/ip route | awk '/default/ { print $3 }'); endpoint="$(wg show %i endpoints | sed -n 's/.*\t\(.*\):.*/\1/p')"; ip route add $endpoint via $gateway
+# Specifically set the DNS (why is the build in method not working?)
+PostUp = DNS=192.168.0.1; sed -i -E "s/([[:digit:]]+\.[[:digit:]]+\.[[:digit:]]+\.[[:digit:]]+)/$DNS/" /etc/resolv.conf
+# Restore DNS once connection is closed
+PostDown = sed -i -E "s/([[:digit:]]+\.[[:digit:]]+\.[[:digit:]]+\.[[:digit:]]+)/$(/sbin/ip route | awk '/default/ { print $3 }')/" /etc/resolv.conf
+# Add multiple DNS?
+# PreDown = gateway=$(/sbin/ip route | awk '/default/ { print $3 }'); echo "nameserver $gateway" >> /etc/resolv.conf;
+# Specifically remove a route via gateway for the WR server address.  When using the 0.0.0.0/1, 128.0.0.0/1 AllowedIPs
+# PreDown = endpoint="$(wg show %i endpoints | sed -n 's/.*\t\(.*\):.*/\1/p')"; ip route del $endpoint
 
 [Peer]
-PublicKey = WoiuuuOIUVVVJYGV...=
-AllowedIPs = 0.0.0.0/1, 128.0.0.0/1
-Endpoint = y.y.y.y:51820
+PublicKey = ...y28TWojCa...=
+# AllowedIPs = 0.0.0.0/1, 128.0.0.0/1
+AllowedIPs = 0.0.0.0/0
+Endpoint = wr.somedomain.com:51820
 ```
 2) Test it all:
 
