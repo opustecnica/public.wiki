@@ -29,6 +29,8 @@ vim ./.config
 # CONFIG_NETFILTER_XT_MATCH_CONNMARK=y
 # recompile Kernel
 make -j $(nproc)
+# Copy kernel to temporary location
+cp ./arch/x86_64/boot/bzImage /mnt/c/Users/USER/WSL2-Kernels/kernel-new
 sudo make -j $(nproc) modules_install
 cd ~/build
 make -C wireguard-linux-compat/src -j$(nproc)
@@ -40,6 +42,15 @@ ls -las /lib/modules/$(uname -r)/extra/
 # Load the Kernel module & veriify
 sudo modprobe wireguard
 dmesg | tail
+```
+```posh
+Move-Item C:\Windows\System32\lxss\tools\kernel C:\Users\USER\WSL2-Kernels\kernel-orig
+New-Item -Type SymbolicLink -Path C:\Windows\System32\lxss\tools\ -Name kernel -Value C:\Users\USER\WSL2-Kernels\kernel-new
+```
+This can also be achieved by editing the `%USERPROFILE%\.wslconfig`:
+```
+[wsl2]
+kernel=C:\\Users\\USER\\WSL2-Kernels\\kernel-new
 ```
 ### Third, test vs demo.wireguard.com ###
 
