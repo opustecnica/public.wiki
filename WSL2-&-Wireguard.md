@@ -22,8 +22,8 @@ sudo apt-get install bison build-essential flex libssl-dev libelf-dev bc
 # Let's build
 cd ~/build/WSL2-Linux-Kernel
 zcat /proc/config.gz > .config
-make -C wireguard-linux-compat/src -j$(nproc)
-sudo make -C wireguard-linux-compat/src install
+make -j $(nproc)
+sudo make -j $(nproc) modules_install
 cd ~/build
 make -C wireguard-linux-compat/src -j$(nproc)
 sudo make -C wireguard-linux-compat/src install
