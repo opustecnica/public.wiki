@@ -22,6 +22,12 @@ sudo apt-get install bison build-essential flex libssl-dev libelf-dev bc
 # Let's build
 cd ~/build/WSL2-Linux-Kernel
 zcat /proc/config.gz > .config
+vim ./.config
+# Make sure you change 
+# CONFIG_NETFILTER_XT_MATCH_CONNMARK is not set
+# to 
+# CONFIG_NETFILTER_XT_MATCH_CONNMARK=y
+# recompile Kernel
 make -j $(nproc)
 sudo make -j $(nproc) modules_install
 cd ~/build
