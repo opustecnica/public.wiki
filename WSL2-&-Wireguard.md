@@ -25,6 +25,10 @@ zcat /proc/config.gz > .config
 make -C wireguard-linux-compat/src -j$(nproc)
 sudo make -C wireguard-linux-compat/src install
 cd ~/build
+make -C wireguard-linux-compat/src -j$(nproc)
+sudo make -C wireguard-linux-compat/src install
+make -C wireguard-tools/src -j$(nproc)
+sudo make -C wireguard-tools/src install
 make -C wireguard-tools/src -j$(nproc)
 sudo make -C wireguard-tools/src install
 # Verify presence of module
