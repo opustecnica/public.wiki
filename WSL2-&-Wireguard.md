@@ -43,6 +43,7 @@ ls -las /lib/modules/$(uname -r)/extra/
 sudo modprobe wireguard
 dmesg | tail
 ```
+In PowerShell with Admin rights:
 ```posh
 Move-Item C:\Windows\System32\lxss\tools\kernel C:\Users\USER\WSL2-Kernels\kernel-orig
 New-Item -Type SymbolicLink -Path C:\Windows\System32\lxss\tools\ -Name kernel -Value C:\Users\USER\WSL2-Kernels\kernel-new
