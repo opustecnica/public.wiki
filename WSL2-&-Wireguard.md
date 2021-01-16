@@ -29,8 +29,6 @@ make -C wireguard-linux-compat/src -j$(nproc)
 sudo make -C wireguard-linux-compat/src install
 make -C wireguard-tools/src -j$(nproc)
 sudo make -C wireguard-tools/src install
-make -C wireguard-tools/src -j$(nproc)
-sudo make -C wireguard-tools/src install
 # Verify presence of module
 ls -las /lib/modules/$(uname -r)/extra/
 # Load the Kernel module & veriify
