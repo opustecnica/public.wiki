@@ -53,4 +53,5 @@ config service 'switch_button'
 ## OpenWRT
 
 * Check current WiFi configuration `cat /etc/config/wireless`
+* [Buttons Configuration](https://openwrt.org/docs/guide-user/hardware/hardware.button)
 
