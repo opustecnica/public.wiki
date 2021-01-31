@@ -6,7 +6,7 @@
 
 * Investigate which GPIOs are available on your platform `cat /sys/kernel/debug/gpio`
 * Inspect the content of the script handling the side button `cat /etc/rc.button/BTN_0`
-* Add the following function"
+* Add the following function to `/usr/bin/switchaction`
 ```sh
 toggle_wifi(){
         local action=$1
