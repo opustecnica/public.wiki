@@ -11,14 +11,17 @@
 toggle_wifi(){
         local action=$1
         if [ "$action" = "OFF" ];then
-                  uci set wireless.@wifi-iface[0].disabled=1 # 2.4
-                  uci set wireless.@wifi-iface[1].disabled=1 # 5
-                  # uci set wireless.@wifi-iface[2].disabled=1 # 2.4 Guest
-                  # uci set wireless.@wifi-iface[3].disabled=1 # 5 Guest
-                  # uci set wireless.@wifi-iface[4].disabled=1 # Repeater/WAN
+                  uci set wireless.@wifi-iface[0].disabled=1 # 5
+                  uci set wireless.@wifi-iface[1].disabled=1 # 2.4
+                  uci set wireless.@wifi-iface[2].disabled=1 # 5 Guest
+                  uci set wireless.@wifi-iface[3].disabled=1 # 2.4 Guest
+                  # uci set wireless.@wifi-iface[4].disabled=1 # Repeater/WWAN
         else
-                uci set wireless.@wifi-iface[0].disabled=0
-                uci set wireless.@wifi-iface[1].disabled=0
+                  uci set wireless.@wifi-iface[0].disabled=0 # 5
+                  uci set wireless.@wifi-iface[1].disabled=0 # 2.4
+                  uci set wireless.@wifi-iface[2].disabled=0 # 5 Guest
+                  uci set wireless.@wifi-iface[3].disabled=0 # 2.4 Guest
+                  # uci set wireless.@wifi-iface[4].disabled=1 # Repeater/WWAN
         fi
         uci commit wireless
         wifi
@@ -34,9 +37,20 @@ toggle_wifi(){
                                 toggle_wifi OFF
                         ;;
 ```
-
+* Edit the `/etc/config/glconfig` file to include:
+```sh
+config service 'switch_button'
+	option enable '1'
+	option function 'wifi'
+```
 ---
 
 ## GL-AR750S-Ext - Slate -
 
 [First Time Setup](https://docs.gl-inet.com/en/3/setup/slate/first-time_setup/)
+---
+
+## OpenWRT
+
+* Check current WiFi configuration `cat /etc/config/wireless`
+
