@@ -6,3 +6,15 @@ Add tp `~/.bashrc`
 shopt -s histappend
 PROMPT_COMMAND="history -a;$PROMPT_COMMAND"
 ```
+
+* Eliminate zombie processes
+```sh
+# look for existence
+top
+# Get zombie/s details
+ps axo stat,ppid,pid,comm | grep -w defunct
+# Kill it
+kill -s SIGCHLD PID 
+# OR
+sudo kill -9 3376
+```
