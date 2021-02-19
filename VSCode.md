@@ -81,40 +81,50 @@ Here's the desired outcome on Windows:
 ## Settings.json
 ```json
 {
-    "update.channel": "none",
+    //"update.channel": "none",
     "window.zoomLevel": -1,
-    "editor.formatOnPaste": true,
-    "files.defaultLanguage": "powershell",
-    "terminal.integrated.shell.windows": "C:\\WINDOWS\\sysnative\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "terminal.integrated.cursorStyle": "underline",
-    "terminal.integrated.cursorBlinking": true,
-    // The number of spaces a tab is equal to. This setting is overriden
-    // based on the file contents when `editor.detectIndentation` is true.
-    "editor.tabSize": 4,
-    // Insert spaces when pressing Tab. This setting is overriden
-    // based on the file contents when `editor.detectIndentation` is true.
-    "editor.insertSpaces": true,
-    // When opening a file, `editor.tabSize` and `editor.insertSpaces`
-    // will be detected based on the file contents.
-    "editor.detectIndentation": true,
-    "editor.formatOnSave": true,
-    "editor.minimap.enabled": false,
-    "extensions.autoUpdate": false,
-    "git.ignoreMissingGitWarning": true,
-    "files.autoSave": "afterDelay",
-    "powershell.developer.editorServicesLogLevel": "Error",
-    "powershell.powerShellExePath": "C:\\WINDOWS\\sysnative\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "powershell.scriptAnalysis.enable": true,
+    "editor.accessibilitySupport": "off",
     "telemetry.enableCrashReporter": false,
     "telemetry.enableTelemetry": false,
-    "update.enableWindowsBackgroundUpdates": false,
-    "update.showReleaseNotes": false,
-    "powershell.codeFormatting.newLineAfterCloseBrace": false,
-    "window.menuBarVisibility": "default",
-    "workbench.sideBar.location": "left",
-    "powershell.integratedConsole.focusConsoleOnExecute": false,
-    "terminal.integrated.rendererType": "dom",
-    "editor.formatOnType": true,   
+    "files.defaultLanguage": "powershell",
+    "terminal.integrated.scrollback": 1000,
+    "editor.minimap.enabled": true,
+    "git.ignoreMissingGitWarning": true,
+    "extensions.autoUpdate": false,
+    "powershell.integratedConsole.showOnStartup": true,
+    "powershell.scriptAnalysis.enable": true,
+    "powershell.enableProfileLoading": true,
+    "powershell.codeFormatting.useCorrectCasing": true,
+    "editor.formatOnPaste": true,
+    "editor.formatOnType": true,
+    "editor.defaultFormatter": "ms-vscode.powershell",
+    "terminal.integrated.cursorStyle": "line",
+    "workbench.startupEditor": "newUntitledFile",
+    "terminal.integrated.allowChords": false,
+    "terminal.integrated.drawBoldTextInBrightColors": false,
+    "terminal.integrated.experimentalLinkProvider": false,
+    "terminal.integrated.rendererType": "auto",
+    "powershell.codeFormatting.autoCorrectAliases": true,
+    "powershell.codeFormatting.pipelineIndentationStyle": "IncreaseIndentationForFirstPipeline",
+    "powershell.integratedConsole.suppressStartupBanner": true,
+    "powershell.powerShellDefaultVersion": "Powershell 7 (x64)",
+    "powershell.promptToUpdatePackageManagement": false,
+    "powershell.codeFormatting.trimWhitespaceAroundPipe": true,
+    "powershell.codeFormatting.whitespaceBetweenParameters": true,
+    //"terminal.integrated.shell.windows": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "terminal.integrated.shell.windows": "H:\\PowerShell-7.1.0-win-x64\\pwsh.exe",
+    "remote.SSH.configFile": "H:\\.ssh\\config",
+    "powershell.codeFormatting.preset": "OTBS",
+    "powershell.codeFormatting.useConstantStrings": true,
+    "powershell.powerShellAdditionalExePaths": [
+        {
+            "exePath": "H:\\PowerShell-7.1.0-win-x64\\pwsh.exe",
+            "versionName": "Powershell 7.1.0"
+        }
+    
+    ],
+    // "powershell.developer.editorServicesLogLevel": "Diagnostic"
+    "powershell.powerShellDefaultVersion": "Powershell 7.1.0"
 }
 ```
 ***
