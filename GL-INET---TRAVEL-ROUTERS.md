@@ -1,9 +1,5 @@
 ## GL-MT1300 - Beryl - 
 
-* [First Time Setup](https://docs.gl-inet.com/en/3/setup/gl-mt1300/first-time_setup/)
-* [UCI](https://openwrt.org/docs/guide-user/base-system/uci)
-* config files in /etc/config
-
 #### Add Function to Side Button
 
 * Investigate which GPIOs are available on your platform `cat /sys/kernel/debug/gpio`
@@ -31,10 +27,11 @@ toggle_wifi(){
 ```
 * Add WiFi options to the __case__ statement in the __set_function__ function
 ```sh
+# ON Section
                         "wifi")
                                 toggle_wifi ON
                         ;;
-#
+# OFF Section
                         "wifi")
                                 toggle_wifi OFF
                         ;;
@@ -54,7 +51,17 @@ config service 'switch_button'
 
 ## OpenWRT
 
-* Check current WiFi configuration `cat /etc/config/wireless`
 * [Buttons Configuration](https://openwrt.org/docs/guide-user/hardware/hardware.button)
 * [UCI](https://openwrt.org/docs/guide-user/base-system/uci)
+* [First Time Setup](https://docs.gl-inet.com/en/3/setup/gl-mt1300/first-time_setup/)
+
+#### Notes
+```
+# Check current WiFi configuration 
+cat /etc/config/wireless
+# OR
+uci show wireless
+# config files 
+ls -las /etc/config
+```
 
