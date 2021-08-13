@@ -1,6 +1,8 @@
 ## GL-MT1300 - Beryl - 
 
-[First Time Setup](https://docs.gl-inet.com/en/3/setup/gl-mt1300/first-time_setup/)
+* [First Time Setup](https://docs.gl-inet.com/en/3/setup/gl-mt1300/first-time_setup/)
+* [UCI](https://openwrt.org/docs/guide-user/base-system/uci)
+* config files in /etc/config
 
 #### Add Function to Side Button
 
