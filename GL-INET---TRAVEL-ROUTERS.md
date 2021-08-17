@@ -8,6 +8,10 @@
 ```sh
 toggle_wifi(){
         local action=$1
+        hidden_five=$(uci get wireless.@wifi-iface[0].hidden)
+        hidden_two=$(uci get wireless.@wifi-iface[1].hidden)
+        uci set wireless.@wifi-iface[2].hidden=${hidden_five} # match ssid status guest 5.0 SSID
+        uci set wireless.@wifi-iface[3].hidden=${hidden_two} # match ssid status guest 2.4 SSID
         if [ "$action" = "OFF" ];then
                   uci set wireless.@wifi-iface[0].disabled=1 # 5.0
                   uci set wireless.@wifi-iface[1].disabled=1 # 2.4
@@ -20,8 +24,6 @@ toggle_wifi(){
                   uci set wireless.@wifi-iface[2].disabled=0 # 5 Guest
                   uci set wireless.@wifi-iface[3].disabled=0 # 2.4 Guest
                   # uci set wireless.@wifi-iface[4].disabled=1 # Repeater/WWAN
-                  uci set wireless.@wifi-iface[2].hidden=1 # Hide guest 5.0 SSID
-                  uci set wireless.@wifi-iface[3].hidden=1 # Hide guest 2.4 SSID
         fi
         uci commit wireless
         wifi
