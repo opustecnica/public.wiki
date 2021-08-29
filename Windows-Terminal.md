@@ -1,3 +1,22 @@
+## List Shortcuts
+
+#### DEFAULTS
+```posh
+$WindowsTerminalDefaultSettingsPath = "$(Split-Path (Get-ChildItem (Get-Command wt.exe).Source).Target)\Defaults.json"
+$WindowsTerminalDefaultShortcuts = ((Get-Content $WindowsTerminalDefaultSettingsPath) |  ConvertFrom-Json).Actions
+$WindowsTerminalDefaultShortcuts
+```
+#### PERSONAL
+```posh
+# Standard Install
+$WindowsTerminalPersonalSettingsPath = (Get-ChildItem "C:\Users\$env:USERNAME\AppData\Local\Packages\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe\LocalState" -Filter settings.json -File).Fullname
+$WindowsTerminalPersonalShortcuts = ((Get-Content $WindowsTerminalPersonalSettingsPath) |  ConvertFrom-Json).Actions
+$WindowsTerminalPersonalShortcuts
+# Portable Install
+# Colocated with the defaults
+```
+
+
 ```json
 {
     "$schema": "https://aka.ms/terminal-profiles-schema",
