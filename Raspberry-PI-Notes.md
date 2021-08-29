@@ -6,15 +6,22 @@
 ***
 ## POWERSHELL ON RASPBERRY
 ```bash
-wget https://github.com/PowerShell/PowerShell/releases/download/v7.0.0/powershell-7.0.0-linux-arm64.tar.gz
-rm -fr ~/powershell
+wget https://github.com/PowerShell/PowerShell/releases/download/v7.1.4/powershell-7.1.4-linux-arm32.tar.gz
+sudo apt-get install libunwind8
 mkdir ~/powershell
-tar zxvf ~/powershell-7.0.0-linux-x64.tar.gz -C ~/powershell/
+tar -xvf ./powershell-7.1.4-linux-arm32.tar.gz -C ~/powershell
 sudo ln -s ~/powershell/pwsh /usr/bin/pwsh
 sudo ln -s ~/powershell/pwsh /usr/local/bin/powershell
-rm ~/powershell-7.0.0-linux-arm64.tar.gz
-```
+sudo WIRINGPI_CODES=1 pwsh
+rm powershell-7.1.4-linux-arm32.tar.gz```
+$ sudo WIRINGPI_CODES=1 pwsh
 ```bash
+```posh
+# Install The PowerShell IOT Module
+Install-Module Microsoft.PowerShell.IoT
+Import-Module Microsoft.PowerShell.IoT
+Get-Command -Module Microsoft.PowerShell.IoT
+```
 ###################################
 # Prerequisites
 
