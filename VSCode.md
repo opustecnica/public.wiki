@@ -69,6 +69,12 @@ Here's the desired outcome on Windows:
     {
         "key": "ctrl+shift+q",
         "command": "workbench.action.toggleMaximizedPanel"
+    },
+    {
+        "key":"ctrl+f6",
+        "command": "PowerShell.InvokeRegisteredEditorCommand",
+        "args" : {"commandName": "Insert.ToDo"},
+        "when": "editorTextFocus"
     }
 ]
 ```
