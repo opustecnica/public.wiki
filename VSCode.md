@@ -87,50 +87,90 @@ Here's the desired outcome on Windows:
 ## Settings.json
 ```json
 {
-    //"update.channel": "none",
-    "window.zoomLevel": -1,
-    "editor.accessibilitySupport": "off",
     "telemetry.enableCrashReporter": false,
     "telemetry.enableTelemetry": false,
     "files.defaultLanguage": "powershell",
-    "terminal.integrated.scrollback": 1000,
-    "editor.minimap.enabled": true,
     "git.ignoreMissingGitWarning": true,
     "extensions.autoUpdate": false,
-    "powershell.integratedConsole.showOnStartup": true,
-    "powershell.scriptAnalysis.enable": true,
-    "powershell.enableProfileLoading": true,
-    "powershell.codeFormatting.useCorrectCasing": true,
+    "editor.accessibilitySupport": "off",
+    "editor.minimap.enabled": false,
     "editor.formatOnPaste": true,
     "editor.formatOnType": true,
-    "editor.defaultFormatter": "ms-vscode.powershell",
+    "editor.defaultFormatter": "ms-vscode.powershell-preview",
+    "editor.cursorWidth": 2,
+    "editor.snippetSuggestions": "bottom",
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "editor.tabCompletion": "on",
+    "terminal.integrated.scrollback": 1000,
+    "terminal.integrated.profiles.windows": {
+        "PowerShell": {
+            "source": "PowerShell",
+            "icon": "terminal-powershell"
+        },
+        "PowerShell7": {
+            "path": [
+                "H:\\PowerShell-7.1.3-win-x64\\pwsh.exe"
+            ],
+            "args": [],            
+            "icon": "terminal-powershell"
+        },        
+        "Command Prompt": {
+            "path": [
+                "${env:windir}\\Sysnative\\cmd.exe",
+                "${env:windir}\\System32\\cmd.exe"
+            ],
+            "args": [],
+            "icon": "terminal-cmd"
+        },
+        "GitBash": {
+            "source": "Git Bash"
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "PowerShell7",
     "terminal.integrated.cursorStyle": "line",
     "workbench.startupEditor": "newUntitledFile",
     "terminal.integrated.allowChords": false,
     "terminal.integrated.drawBoldTextInBrightColors": false,
     "terminal.integrated.experimentalLinkProvider": false,
     "terminal.integrated.rendererType": "auto",
+    "terminal.integrated.cursorBlinking": true,
+    "terminal.integrated.cursorWidth": 2,
     "powershell.codeFormatting.autoCorrectAliases": true,
     "powershell.codeFormatting.pipelineIndentationStyle": "IncreaseIndentationForFirstPipeline",
     "powershell.integratedConsole.suppressStartupBanner": true,
-    "powershell.powerShellDefaultVersion": "Powershell 7 (x64)",
     "powershell.promptToUpdatePackageManagement": false,
     "powershell.codeFormatting.trimWhitespaceAroundPipe": true,
     "powershell.codeFormatting.whitespaceBetweenParameters": true,
-    //"terminal.integrated.shell.windows": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "terminal.integrated.shell.windows": "H:\\PowerShell-7.1.0-win-x64\\pwsh.exe",
+    "powershell.integratedConsole.showOnStartup": true,
+    "powershell.scriptAnalysis.enable": true,
+    "powershell.enableProfileLoading": true,
+    "powershell.codeFormatting.useCorrectCasing": true,
     "remote.SSH.configFile": "H:\\.ssh\\config",
     "powershell.codeFormatting.preset": "OTBS",
     "powershell.codeFormatting.useConstantStrings": true,
     "powershell.powerShellAdditionalExePaths": [
         {
-            "exePath": "H:\\PowerShell-7.1.0-win-x64\\pwsh.exe",
-            "versionName": "Powershell 7.1.0"
+            "exePath": "H:\\PowerShell-7.1.3-win-x64\\pwsh.exe",
+            "versionName": "Powershell 7.1.3"
         }
     
     ],
     // "powershell.developer.editorServicesLogLevel": "Diagnostic"
-    "powershell.powerShellDefaultVersion": "Powershell 7.1.0"
+    "powershell.powerShellDefaultVersion": "Powershell 7.1.3",
+    "powershell.integratedConsole.useLegacyReadLine": true,
+    "remote.SSH.localServerDownload": "auto",
+    "remote.SSH.showLoginTerminal": true,
+    "remote.SSH.enableX11Forwarding": false,
+    "remote.SSH.useLocalServer": false,
+    "remote.SSH.useFlock": false,
+    "remote.SSH.enableDynamicForwarding": true,
+    "remote.SSH.logLevel": "debug",
+    "remote.SSH.remotePlatform": {
+        "ndeusdcslvsng01.gold.rtgold.nima.mil": "linux",
+        "NDEUSAHSWVIAT02.gold.rtgold.nima.mil": "windows"
+    },
+    "security.workspace.trust.untrustedFiles": "open",
+    "window.zoomLevel": -1
 }
 ```
 ***
