@@ -96,6 +96,7 @@ Here's the desired outcome on Windows:
     "editor.minimap.enabled": false,
     "editor.formatOnPaste": true,
     "editor.formatOnType": true,
+    "editor.formatOnSave": true,
     "editor.defaultFormatter": "ms-vscode.powershell-preview",
     "editor.cursorWidth": 2,
     "editor.snippetSuggestions": "bottom",
@@ -135,9 +136,32 @@ Here's the desired outcome on Windows:
     "terminal.integrated.rendererType": "auto",
     "terminal.integrated.cursorBlinking": true,
     "terminal.integrated.cursorWidth": 2,
+    "terminal.external.windowsExec": "H:\\WindowsTerminalPreview\\wt.exe",
+    "workbench.colorCustomizations": {
+        "terminal.ansiBlack": "#0C0C0C",
+        "terminal.ansiBlue": "#0037DA",
+        "terminal.ansiBrightBlack": "#767676",
+        "terminal.ansiBrightBlue": "#3B78FF",
+        "terminal.ansiBrightCyan": "#61D6D6",
+        "terminal.ansiBrightGreen": "#61D6D6",
+        "terminal.ansiBrightMagenta": "#3B78FF",
+        //"terminal.ansiBrightRed": "#f14c4c",
+        "terminal.ansiBrightRed": "#E74856",
+        "terminal.ansiBrightWhite": "#F2F2F2",
+        //"terminal.ansiBrightYellow": "#f5f543",
+        "terminal.ansiBrightYellow":"#F9F1A5",
+        "terminal.ansiCyan": "#3A96DD",
+        "terminal.ansiGreen": "#13A10E",
+        "terminal.ansiMagenta": "#881798",
+        //"terminal.ansiRed": "#cd3131",
+        "terminal.ansiRed":"#C50F1F",
+        "terminal.ansiWhite": "#CCCCCC",
+        //"terminal.ansiYellow": "#e5e510"
+        "terminal.ansiYellow":"#FFFFB6"
+    },
     "powershell.codeFormatting.autoCorrectAliases": true,
     "powershell.codeFormatting.pipelineIndentationStyle": "IncreaseIndentationForFirstPipeline",
-    "powershell.integratedConsole.suppressStartupBanner": true,
+    "powershell.integratedConsole.suppressStartupBanner": false,
     "powershell.promptToUpdatePackageManagement": false,
     "powershell.codeFormatting.trimWhitespaceAroundPipe": true,
     "powershell.codeFormatting.whitespaceBetweenParameters": true,
@@ -145,7 +169,6 @@ Here's the desired outcome on Windows:
     "powershell.scriptAnalysis.enable": true,
     "powershell.enableProfileLoading": true,
     "powershell.codeFormatting.useCorrectCasing": true,
-    "remote.SSH.configFile": "H:\\.ssh\\config",
     "powershell.codeFormatting.preset": "OTBS",
     "powershell.codeFormatting.useConstantStrings": true,
     "powershell.powerShellAdditionalExePaths": [
@@ -157,7 +180,8 @@ Here's the desired outcome on Windows:
     ],
     // "powershell.developer.editorServicesLogLevel": "Diagnostic"
     "powershell.powerShellDefaultVersion": "Powershell 7.1.3",
-    "powershell.integratedConsole.useLegacyReadLine": true,
+    "powershell.integratedConsole.useLegacyReadLine": false,
+    "remote.SSH.configFile": "H:\\.ssh\\config",
     "remote.SSH.localServerDownload": "auto",
     "remote.SSH.showLoginTerminal": true,
     "remote.SSH.enableX11Forwarding": false,
@@ -166,13 +190,12 @@ Here's the desired outcome on Windows:
     "remote.SSH.enableDynamicForwarding": true,
     "remote.SSH.logLevel": "debug",
     "remote.SSH.remotePlatform": {
-        "ndeusdcslvsng01.gold.rtgold.nima.mil": "linux",
-        "NDEUSAHSWVIAT02.gold.rtgold.nima.mil": "windows"
+        "xxxxxxxx": "linux",
+        "yyyyyyyyyyyyyyyyyyyyyyyy": "windows"
     },
     "security.workspace.trust.untrustedFiles": "open",
     "window.zoomLevel": -1
-}
-```
+}```
 ***
 ## Offline Mode
 #### Below settings can be currently used to enter an offline mode
