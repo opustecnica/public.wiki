@@ -110,7 +110,7 @@ Here's the desired outcome on Windows:
         },
         "PowerShell7": {
             "path": [
-                "H:\\PowerShell-7.1.3-win-x64\\pwsh.exe"
+                "W:\\PowerShell-7.1.3-win-x64\\pwsh.exe"
             ],
             "args": [],            
             "icon": "terminal-powershell"
@@ -136,7 +136,7 @@ Here's the desired outcome on Windows:
     "terminal.integrated.rendererType": "auto",
     "terminal.integrated.cursorBlinking": true,
     "terminal.integrated.cursorWidth": 2,
-    "terminal.external.windowsExec": "H:\\WindowsTerminalPreview\\wt.exe",
+    "terminal.external.windowsExec": "W:\\WindowsTerminalPreview\\wt.exe",
     "workbench.colorCustomizations": {
         "terminal.ansiBlack": "#0C0C0C",
         "terminal.ansiBlue": "#0037DA",
@@ -173,7 +173,7 @@ Here's the desired outcome on Windows:
     "powershell.codeFormatting.useConstantStrings": true,
     "powershell.powerShellAdditionalExePaths": [
         {
-            "exePath": "H:\\PowerShell-7.1.3-win-x64\\pwsh.exe",
+            "exePath": "W:\\PowerShell-7.1.3-win-x64\\pwsh.exe",
             "versionName": "Powershell 7.1.3"
         }
     
@@ -181,7 +181,7 @@ Here's the desired outcome on Windows:
     // "powershell.developer.editorServicesLogLevel": "Diagnostic"
     "powershell.powerShellDefaultVersion": "Powershell 7.1.3",
     "powershell.integratedConsole.useLegacyReadLine": false,
-    "remote.SSH.configFile": "H:\\.ssh\\config",
+    "remote.SSH.configFile": "W:\\.ssh\\config",
     "remote.SSH.localServerDownload": "auto",
     "remote.SSH.showLoginTerminal": true,
     "remote.SSH.enableX11Forwarding": false,
