@@ -9,7 +9,7 @@
 3. Silence on receive operations (```git config receive.denyCurrentBranch ignore```)
 4. Set up a post-receive hook
 ```POSH
-Add-Content -Path .\.git\hooks\post-receive -Encoding utf8
+'#!/bin/bash' Add-Content -Path .\.git\hooks\post-receive -Encoding utf8
 'echo "Executing post-receive hook..."' |  Add-Content -Path .\.git\hooks\post-receive -Encoding utf8
 'echo "Local Path: `pwd`"' |  Add-Content -Path .\.git\hooks\post-receive -Encoding utf8
 'git --git-dir=. --work-tree=.. checkout -f' |  Add-Content -Path .\.git\hooks\post-receive -Encoding utf8
