@@ -25,5 +25,5 @@ Get-Content -Path .\.git\hooks\post-receive
 
 #### NOTES
 It is possible to create a BARE epository (no copy of the code) as a MASTER and have all of the client be a NON-BARE node.
-In theis case, initiate the MASTER repository with ```git init --bare```.  No need for other configurations.
+In this case, initiate the MASTER repository with ```git init --bare```.  No need for other configurations.
 
