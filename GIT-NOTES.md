@@ -24,7 +24,17 @@ Get-Content -Path .\.git\hooks\post-receive
 6. If updating content on the master, there is no need to push/pull.
 7. If updating content on the client, proceede normally with ```git add -A && git commit -am "my commit" && git push```
 
+#### BUNDLE and UNBUNDLE
+```
+cd repo-three
+git bundle create H:\Temp\repo-three.git --all -v
+#
+git clone H:\Temp\repo-three.git H:\Temp\repo-three
+# or if already in the new location
+git clone H:\Temp\repo-three.git .
+```
+
 #### NOTES
-It is possible to create a BARE epository (no copy of the code) as a MASTER and have all of the client be a NON-BARE node.
+It is possible to create a BARE repository (no copy of the code) as a MASTER and have all of the client be a NON-BARE node.
 In this case, initiate the MASTER repository with ```git init --bare```.  No need for other configurations.
 
