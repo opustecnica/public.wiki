@@ -19,7 +19,8 @@ Get-Content -Path .\.git\hooks\post-receive
 ```
 5. On a different computer, create a clone of the repository 
     1. If the remote repository is accessible via mapped drive: ```git clone file://H:\GIT-TEST\repo-three```
-    2. f the remote repository is accessible via ssh: ```git clone user@server:H:/GIT-TEST/repo-three``` (it is convenient to use keys and ssh-agent)
+    2. If the remote repository is accessible via ssh: ```git clone user@server:H:/GIT-TEST/repo-three``` (it is convenient to use keys and ssh-agent)
+    3. If in a Terminal Session: ```git clone "//teclient/H/GIT-TEST/repo-three```
 6. If updating content on the master, there is no need to push/pull.
 7. If updating content on the client, proceede normally with ```git add -A && git commit -am "my commit" && git push```
 
