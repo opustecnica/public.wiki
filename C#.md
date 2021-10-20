@@ -1,4 +1,7 @@
+## Links/REFs
+
 * [Download DotNet SDK](https://dotnet.microsoft.com/download/dotnet/)
+* [DotNet Script](https://github.com/filipw/dotnet-script)
 
 ## Using dotnet script from Windows Terminal
 This tool can run ```C#``` code in the terminal, and is useful for experimenting with ```C#``` syntax and libraries.
