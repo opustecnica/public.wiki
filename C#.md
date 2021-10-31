@@ -3,6 +3,7 @@
 * [Download DotNet SDK](https://dotnet.microsoft.com/download/dotnet/)
 * [DotNet Script](https://github.com/filipw/dotnet-script)
 * [Run C# scripts with .NET Core](https://ttu.github.io/dotnet-script/)
+* [.NET CLI overview](https://docs.microsoft.com/en-us/dotnet/core/tools/)
 ---
 
 ## Using dotnet script from Windows Terminal
