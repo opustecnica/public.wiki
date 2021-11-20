@@ -38,3 +38,11 @@ git clone H:\Temp\repo-three.git .
 It is possible to create a BARE repository (no copy of the code) as a MASTER and have all of the client be a NON-BARE node.
 In this case, initiate the MASTER repository with ```git init --bare```.  No need for other configurations.
 
+---
+
+## Check authentication method
+```
+git remote -v
+# if https present, switch to ssh
+git remote set-url origin git@github.com:{USERNAME}/{PROJECTNAME}.git
+```
