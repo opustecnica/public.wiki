@@ -46,3 +46,10 @@ git remote -v
 # if https present, switch to ssh
 git remote set-url origin git@github.com:{USERNAME}/{PROJECTNAME}.git
 ```
+## Set alternate ssh client
+```
+git config --global core.sshCommand 'path to executable'
+# escape "\" if on windows
+# also set GIT_SSH environmental variable
+[Environment]::SetEnvironmentVariable("GIT_SSH", "$((Get-Command ssh).Source)", [System.EnvironmentVariableTarget]::User)
+```
