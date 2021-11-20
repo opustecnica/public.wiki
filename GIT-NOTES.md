@@ -53,3 +53,13 @@ git config --global core.sshCommand 'path to executable'
 # also set GIT_SSH environmental variable
 [Environment]::SetEnvironmentVariable("GIT_SSH", "$((Get-Command ssh).Source)", [System.EnvironmentVariableTarget]::User)
 ```
+## Set global username/email
+```
+git config --global user.email "user@gmail.tld"
+git config --global user.name "user"
+```
+# Set Editor
+```
+git config --global core.editor 'path to editor'
+```
+* https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration
