@@ -25,6 +25,10 @@ Set-ItemProperty -Path HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\
 Set-ItemProperty -Path HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced -Name EnableSnapAssistFlyout -Type DWord -Value 0
 ```
 ---
+## Explorer
+1. **TaskBar Notification Settings**
+```explorer shell:::{05d7b0f4-2121-4eff-bf6b-ed3f69b894d9}\SystemIcons```
+---
 ## LINKS
 
 1. [Lab Install](https://www.virtualizationhowto.com/2021/10/install-windows-11-without-tpm-registry-hack/)
