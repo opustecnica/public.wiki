@@ -24,6 +24,12 @@ Set-ItemProperty -Path HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\
 ```posh
 Set-ItemProperty -Path HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced -Name EnableSnapAssistFlyout -Type DWord -Value 0
 ```
+7. Disable SearchBox Suggestions
+```
+New-Item -Path HKCU:\Software\Policies\Microsoft\Windows\Explorer
+Set-ItemProperty -Path HKCU:\Software\Policies\Microsoft\Windows\Explorer -Name DisableSearchBoxSuggestions -Type DWord -Value 1
+```
+
 ---
 ## Explorer
 1. **TaskBar Notification Settings**
