@@ -212,6 +212,15 @@ Here's the desired outcome on Windows:
 }
 ```
 ***
+Enable native bracket matching:
+
+```
+{
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs":"active"
+}
+```
+***
 ## Links
 
 [Performance-Issues](https://github.com/Microsoft/vscode/wiki/Performance-Issues)
