@@ -1,0 +1,26 @@
+## Install Plugin
+
+* Follow instructions at https://github.com/opustecnica/volumio-pirate-audio
+
+* Alter library install with
+```
+sudo pip install st7789==0.0.3
+# latest version (4) doesn't work.
+```
+Also, to have the volume up button working, edit:
+```
+sudo nano /home/volumio/volumio-pirate-audio/display.py
+```
+and change lines 382/404
+```
+# line 382
+if pin == 20:  # Button Y
+# line 404
+for x in [5, 6, 16, 20]:
+```
+to
+```
+if pin == 24:  # Button Y
+# and
+for x in [5, 6, 16, 24]:
+```
