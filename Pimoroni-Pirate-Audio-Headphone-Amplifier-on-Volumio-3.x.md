@@ -24,3 +24,10 @@ if pin == 24:  # Button Y
 # and
 for x in [5, 6, 16, 24]:
 ```
+* Also, insert appropriate sleep in ```/etc/rc.local```
+```
+sleep 60
+/home/volumio/volumio-pirate-audio/boot.py &
+sleep 10
+/home/volumio/volumio-pirate-audio/display.py &
+```
