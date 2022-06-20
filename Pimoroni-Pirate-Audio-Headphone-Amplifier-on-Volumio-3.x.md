@@ -11,8 +11,10 @@ Also, to have the volume up button working, edit:
 ```
 sudo nano /home/volumio/volumio-pirate-audio/display.py
 ```
-and change lines 382/404
+and change lines 58/382/404
 ```
+# line 58
+BUTTONS = [5, 6, 16, 20]
 # line 382
 if pin == 20:  # Button Y
 # line 404
@@ -20,6 +22,8 @@ for x in [5, 6, 16, 20]:
 ```
 to
 ```
+BUTTONS = [5, 6, 16, 20]
+# and
 if pin == 24:  # Button Y
 # and
 for x in [5, 6, 16, 24]:
