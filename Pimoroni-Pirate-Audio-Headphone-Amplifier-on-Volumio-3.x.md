@@ -35,3 +35,10 @@ sleep 60
 sleep 10
 /home/volumio/volumio-pirate-audio/display.py &
 ```
+* Change menu from German to English
+```
+# line 80
+ nav_array_name = ['Musikauswahl', 'Herunterfahren ?', 'Neustart Pi?']
+# to
+ nav_array_name = ['Music', 'Shutdown?', 'Reboot?'] 
+```
