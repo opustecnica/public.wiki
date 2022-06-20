@@ -1,7 +1,6 @@
 ## Install Plugin
 
-* Follow instructions at https://github.com/opustecnica/volumio-pirate-audio
-
+* Follow instructions at https://github.com/Ax-LED/volumio-pirate-audio/
 * Alter library install with
 ```
 sudo pip install st7789==0.0.3
