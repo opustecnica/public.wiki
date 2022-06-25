@@ -312,6 +312,36 @@ sudo sed -i '/^search/ s/$/ mshome.net/' /etc/resolv.conf
 ***
 ## Mount Drives
 
+### How to mount a disk in WSL 2
+Once Windows 10 preview build 20211 is installed, you can use the wsl --mount command to mount a disk in WSL 2.
+
+To mount a drive, you should first open a PowerShell command prompt with Administrative privileges and run the following command to get a list of available drives.
+```
+wmic diskdrive list brief
+# OR
+Get-CimInstance Win32_diskdrive | select Caption,DeviceID,BytesPerSector,InterfaceType,Size | Format-Table -AutoSize
+```
+If a disk has a single partition, you can mount it using the command:
+```
+wsl --mount [DiskPath]
+wsl --mount \\.\PHYSICALDRIVE0
+```
+Otherwise, if you wish to mount a particular partition, you would use the commands:
+```
+wsl --mount [DiskPath] --partition [PartitionNumber]
+wsl --mount \\.\PHYSICALDRIVE0 --partition 1
+```
+Finally, to unmount a disk from WSL 2, you would use the following commands:
+```
+wsl --unmount [Diskpath]
+wsl --unmount \\.\PHYSICALDRIVE0
+```
+By default, wsl --mount will attempt to mount the partition using ext4. To specify a different filesystem, you can use the following command:
+```
+wsl --mount [Diskpath] -p [PartitionNumber] -t [filesystem_type]
+wsl --mount \\.\PHYSICALDRIVE0 -p 1 -t vfat
+```
+
 To mount a non-fixed H drive:
 ```bash
 sudo mkdir /mnt/h
