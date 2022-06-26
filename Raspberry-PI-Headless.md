@@ -79,3 +79,4 @@ In this case, the IP of the Pi is 10.0.1.68.
 ```
 ***
 [CLI Rasp-Connect](https://github.com/brut0s/Rasp-Connect)
+[Recover Password](https://forums.raspberrypi.com/viewtopic.php?t=319398)
