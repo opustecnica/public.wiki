@@ -1,3 +1,13 @@
+## Set First Time Password for new images
+
+1. Write img to an SD card using [Etcher](https://www.balena.io/etcher/).
+2. Create a file named user ```userconf``` (or userconf.txt) containing the following:
+```
+pi:$6$c70VpvPsVNCG0YR5$l5vWWLsLko9Kj65gcQ8qvMkuOoRkEagI90qi3F/Y7rm8eNYZHW8CY6BOIKwMH7a3YYzZYL90zf304cAHLFaZE0
+```
+3. Place ```userconf``` (or userconf.txt) plus an empty file named ```ssh``` (or ssh.txt) in the BOOT (FAT32) partition of the SD card.
+4. Insert the SD card in the Raspberry Pi and it should boot with access to user 'pi' (password : raspberry) via SSH.
+
 ## Setting up Pi Zero OTG
 
 Once Raspbian is flashed, open up the boot partition (in Windows Explorer, Finder etc) and add to the bottom of the **config.txt** file **dtoverlay=dwc2** on a new line, then save the file.
