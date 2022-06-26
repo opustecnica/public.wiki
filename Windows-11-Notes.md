@@ -1,3 +1,8 @@
+## SKIP OnLine account
+When you get to the Microsoft Account screen, hit ```Shift-F10``` to open a command prompt.
+If you’re on wireless, use this command: ```netsh wlan disconnect``` ```<Enter>```
+
+
 ## REGISTRY
 
 1. **Make the taskbar icons smaller** (S = 0; M = 1; L = 2)
