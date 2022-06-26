@@ -366,3 +366,4 @@ Note that the path you specify must be a mount point; you cannot use an arbitrar
 ```
 alias nmap='"/mnt/c/Program Files (x86)/Nmap/nmap.exe"'
 ```
+[How-Tos](https://docs.microsoft.com/en-us/windows/wsl/connect-usb)
