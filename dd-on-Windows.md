@@ -13,3 +13,7 @@ To backup an sd card, at an elevated prompt or using the sudo utility. (invert i
 ```
 sudo C:\Progra~1\Git\usr\bin\dd.exe of=2022-06-25-raspi-mobile.img if=\\.\PHYSICALDRIVE1 bs=4M conv=fsync status=progress
 ```
+Compress
+```
+7z.exe a -tzip 2022-06-25-raspi-mobile.zip 2022-06-25-raspi-mobile.img -mx7
+```
