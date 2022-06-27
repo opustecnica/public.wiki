@@ -11,6 +11,7 @@ pi:$6$c70VpvPsVNCG0YR5$l5vWWLsLko9Kj65gcQ8qvMkuOoRkEagI90qi3F/Y7rm8eNYZHW8CY6BOI
 ## Setting up Pi Zero OTG
 
 [libComposite](https://jon.sprig.gs/blog/post/2243)
+[Serial Gadget](https://learn.adafruit.com/turning-your-raspberry-pi-zero-into-a-usb-gadget/serial-gadget)
 
 Once Raspbian is flashed, open up the boot partition (in Windows Explorer, Finder etc) and add to the bottom of the **config.txt** file **dtoverlay=dwc2** on a new line, then save the file.
 
