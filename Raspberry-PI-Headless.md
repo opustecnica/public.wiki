@@ -10,6 +10,8 @@ pi:$6$c70VpvPsVNCG0YR5$l5vWWLsLko9Kj65gcQ8qvMkuOoRkEagI90qi3F/Y7rm8eNYZHW8CY6BOI
 
 ## Setting up Pi Zero OTG
 
+[libComposite](https://jon.sprig.gs/blog/post/2243)
+
 Once Raspbian is flashed, open up the boot partition (in Windows Explorer, Finder etc) and add to the bottom of the **config.txt** file **dtoverlay=dwc2** on a new line, then save the file.
 
 Finally, open up the **cmdline.txt**. **Be careful with this file, it is very picky with its formatting!** Each parameter is separated by a single space (it does not use newlines). Insert **modules-load=dwc2,g_ether** after **rootwait**
