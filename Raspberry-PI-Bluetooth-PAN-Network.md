@@ -2,6 +2,19 @@
 
 [Check for --PIN](https://forums.raspberrypi.com/viewtopic.php?t=195090&sid=d2e1a0d482cd675d1d2db2a86c1780e6&start=25)
 
+1.  Configure ```sspmode 0```, for pin request: ```hciconfig hci0 sspmode 0```
+
+2.  Using ```bt-agent``` as deamon:
+```
+bt-agent -c NoInputNoOutput -p /root/pins.cfg
+```
+Edit ```/root/pins.cfg```, for example: 
+```
+XX:XX:XX:XX:XX:XX 1234
+# Or same PIN for all devices
+* 1234
+```
+---
 This approach uses ```systemd/networkd```.
 
 Run:
