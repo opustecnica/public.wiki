@@ -1,5 +1,7 @@
 ## Here's how you can setup a bluetooth pan on Raspbian.
 
+[Check for --PIN](https://forums.raspberrypi.com/viewtopic.php?t=195090&sid=d2e1a0d482cd675d1d2db2a86c1780e6&start=25)
+
 This approach uses ```systemd/networkd```.
 
 Run:
