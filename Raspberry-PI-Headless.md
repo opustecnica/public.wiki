@@ -1,3 +1,15 @@
+## XRDP not working on RPI4 Headless
+Edit ```/etc/X11/xrdp/xorg.conf```
+```
+# Find:
+	Option "DRMDevice" "/dev/dri/renderD128"
+# Change to:
+	#Option "DRMDevice" "/dev/dri/renderD128"
+	Option "DRMDevice" ""
+```
+```
+sudo sed -i -e 's/\(Option *"DRMDevice"\)/#\1/' /etc/X11/xrdp/xorg.conf
+```
 ## Set First Time Password for new images
 
 1. Write img to an SD card using [Etcher](https://www.balena.io/etcher/).
