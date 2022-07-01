@@ -6,9 +6,9 @@
 
 2.  Using ```bt-agent``` as deamon:
 ```
-bt-agent -c NoInputNoOutput -p /root/pins.cfg
+bt-agent -c NoInputNoOutput -p /root/pins.conf
 ```
-Edit ```/root/pins.cfg```, for example: 
+Edit ```/root/pins.conf```, for example: 
 ```
 XX:XX:XX:XX:XX:XX 1234
 # Or same PIN for all devices
