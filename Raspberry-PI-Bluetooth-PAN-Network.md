@@ -40,7 +40,7 @@ Type=simple
 [Install]
 WantedBy=multi-user.target
 ```
-If authentication is desired, alter the abobe configuration file like this:
+#### If authentication is desired, alter the above configuration file like this:
 ```sudo vim /etc/systemd/system/bt-agent.service```
 
 ```
@@ -56,7 +56,7 @@ WantedBy=multi-user.target
 ```
 Configure ```sspmode 0```, for pin request: ```sudo hciconfig hci0 sspmode 0``` and create a ```pins.conf``` file:
 
-```sudo vim /etc/pins.conf```: 
+Edit ```sudo vim /etc/pins.conf```: 
 ```
 XX:XX:XX:XX:XX:XX 1234
 # Or same PIN for all devices
