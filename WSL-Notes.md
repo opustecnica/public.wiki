@@ -27,12 +27,10 @@ ssh-add — < ~/.ssh/other_key
 ## PowerShell 
 
 ```bash
-wget https://github.com/PowerShell/PowerShell/releases/download/v7.0.0/powershell-7.0.0-linux-x64.tar.gz
-rm -fr ~/powershell
-mkdir ~/powershell
-tar zxvf ~/powershell-7.0.0-linux-x64.tar.gz -C ~/powershell/
-sudo ln -s ~/powershell/pwsh /usr/bin/pwsh
-sudo ln -s ~/powershell/pwsh /usr/local/bin/powershell
+wget -q https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb
+sudo dpkg -i packages-microsoft-prod.deb
+sudo rm -f ./packages-microsoft-prod.deb
+sudo apt install powershell -y
 ```
 ```bash
 sudo vim /etc/ssh/sshd_config
