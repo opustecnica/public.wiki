@@ -297,6 +297,12 @@ LS_COLORS=$LS_COLORS:'ow=31:tw=31:' ; export LS_COLORS
 
 At times it is useful to share your internet connection via ICS (e.g. while tethering and using an RPI at the same time).  Unfortunately WSL does not import the "sharing" interface in /etc/resolv.conf making it difficult to resolve internal addresses (e.g. raspberrypi.mshome.net).  Assuming your internal "sharing" address is the default "192.168.137.1", run this little SED command to correct the issue.
 
+### WSL2
+```bash
+sudo sed -i '/# g/a nameserver 192.168.137.1' /etc/resolv.conf
+sudo sed -i '/# g/a search abs.domain.net fgh.domain.net mshome.net' /etc/resolv.conf
+```
+
 ```bash
 sudo sed -i '/#/a nameserver 192.168.137.1' /etc/resolv.conf
 ```
