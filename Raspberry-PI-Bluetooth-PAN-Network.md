@@ -49,7 +49,10 @@ Description=Bluetooth Auth Agent
 
 [Service]
 ExecStart=/usr/bin/bt-agent -c NoInputNoOutput -p /etc/pins.conf
+ExecStartPost=/usr/bin/hciconfig hci0 sspmode 0
+ExecStartPost=/usr/bin/bt-adapter -s Discoverable 1
 Type=simple
+RemainAfterExit=yes
 
 [Install]
 WantedBy=multi-user.target
