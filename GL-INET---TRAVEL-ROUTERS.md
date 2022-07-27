@@ -69,3 +69,6 @@ uci show wireless
 ls -las /etc/config
 ```
 
+## WG not allowing access to services running on server IP
+```ip rule del from all fwmark 0x6000/0x60000 lookup 31```
+The iptables rule that is injected that sets the mark is in the WG_DDNS chain.
