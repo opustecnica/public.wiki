@@ -87,8 +87,20 @@ Here's the desired outcome on Windows:
 ## Settings.json
 ```json
 {
-    "telemetry.enableCrashReporter": false,
-    "telemetry.enableTelemetry": false,
+    "remote.SSH.configFile": "H:\\.ssh\\config",
+    "remote.SSH.localServerDownload": "auto",
+    "remote.SSH.showLoginTerminal": true,
+    "remote.SSH.enableX11Forwarding": false,
+    "remote.SSH.useLocalServer": false,
+    "remote.SSH.useFlock": false,
+    "remote.SSH.enableDynamicForwarding": true,
+    "remote.SSH.logLevel": "debug",
+    "security.workspace.trust.untrustedFiles": "open",
+    "vscode-edge-devtools.mirrorEdits": true,
+    "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
+    "debug.console.fontSize": 14,
+
+    "telemetry.telemetryLevel": "off",
     "files.defaultLanguage": "powershell",
     "git.ignoreMissingGitWarning": true,
     "extensions.autoUpdate": false,
@@ -102,19 +114,23 @@ Here's the desired outcome on Windows:
     "editor.snippetSuggestions": "bottom",
     "editor.suggest.snippetsPreventQuickSuggestions": false,
     "editor.tabCompletion": "on",
-    "terminal.integrated.scrollback": 1000,
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs":"active",
+    "editor.suggestSelection": "first",
+    "editor.fontSize": 13,
+
     "terminal.integrated.profiles.windows": {
+        "Pwsh 7.2.6": {
+            "path": [
+                "H:\\PowerShell-7.2.6-win-x64\\pwsh.exe"
+            ],
+            "args": [],
+            "icon": "terminal-powershell"
+        },
         "PowerShell": {
             "source": "PowerShell",
             "icon": "terminal-powershell"
         },
-        "PowerShell7": {
-            "path": [
-                "W:\\PowerShell-7.1.3-win-x64\\pwsh.exe"
-            ],
-            "args": [],            
-            "icon": "terminal-powershell"
-        },        
         "Command Prompt": {
             "path": [
                 "${env:windir}\\Sysnative\\cmd.exe",
@@ -127,16 +143,48 @@ Here's the desired outcome on Windows:
             "source": "Git Bash"
         }
     },
-    "terminal.integrated.defaultProfile.windows": "PowerShell7",
+    "terminal.integrated.defaultProfile.windows": "Pwsh 7.2.6",    
+    "terminal.integrated.shell.windows": "H:\\PowerShell-7.2.6-win-x64\\pwsh.exe",
+    "terminal.integrated.scrollback": 1000,
     "terminal.integrated.cursorStyle": "line",
-    "workbench.startupEditor": "newUntitledFile",
     "terminal.integrated.allowChords": false,
     "terminal.integrated.drawBoldTextInBrightColors": false,
-    "terminal.integrated.experimentalLinkProvider": false,
-    "terminal.integrated.rendererType": "auto",
+    // "terminal.integrated.experimentalLinkProvider": false,
     "terminal.integrated.cursorBlinking": true,
     "terminal.integrated.cursorWidth": 2,
-    "terminal.external.windowsExec": "W:\\WindowsTerminalPreview\\wt.exe",
+    "terminal.integrated.persistentSessionReviveProcess": "never",
+    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.copyOnSelection": true,
+/*
+    "powershell.powerShellAdditionalExePaths": [
+        {
+            "versionName": "Pwsh 7.2.6",
+            "exePath": "H:\\PowerShell-7.2.6-win-x64\\pwsh.exe"
+        }
+    
+    ],
+*/
+    "powershell.powerShellAdditionalExePaths": {
+            "Pwsh 7.2.6": "H:\\PowerShell-7.2.6-win-x64\\pwsh.exe"
+    },
+    "powershell.powerShellDefaultVersion": "Pwsh 7.2.6",
+
+    "powershell.integratedConsole.suppressStartupBanner": false,
+    // "powershell.promptToUpdatePackageManagement": false,
+    "powershell.codeFormatting.trimWhitespaceAroundPipe": true,
+    "powershell.codeFormatting.whitespaceBetweenParameters": true,
+    "powershell.integratedConsole.showOnStartup": true,
+    "powershell.scriptAnalysis.enable": true,
+    "powershell.codeFormatting.useCorrectCasing": true,
+    "powershell.codeFormatting.useConstantStrings": true,
+    "powershell.integratedConsole.useLegacyReadLine": false,
+    "powershell.buttons.showPanelMovementButtons": true,
+    "powershell.codeFormatting.autoCorrectAliases": true,
+    "powershell.codeFormatting.preset": "OTBS",
+    "powershell.startAsLoginShell.osx": false,
+    "powershell.codeFormatting.addWhitespaceAroundPipe": false,
+  
+    "workbench.startupEditor": "newUntitledFile",
     "workbench.colorCustomizations": {
         "terminal.ansiBlack": "#0C0C0C",
         "terminal.ansiBlue": "#0037DA",
@@ -159,43 +207,11 @@ Here's the desired outcome on Windows:
         //"terminal.ansiYellow": "#e5e510"
         "terminal.ansiYellow":"#FFFFB6"
     },
-    "powershell.codeFormatting.autoCorrectAliases": true,
-    "powershell.codeFormatting.pipelineIndentationStyle": "IncreaseIndentationForFirstPipeline",
-    "powershell.integratedConsole.suppressStartupBanner": false,
-    "powershell.promptToUpdatePackageManagement": false,
-    "powershell.codeFormatting.trimWhitespaceAroundPipe": true,
-    "powershell.codeFormatting.whitespaceBetweenParameters": true,
-    "powershell.integratedConsole.showOnStartup": true,
-    "powershell.scriptAnalysis.enable": true,
-    "powershell.enableProfileLoading": true,
-    "powershell.codeFormatting.useCorrectCasing": true,
-    "powershell.codeFormatting.preset": "OTBS",
-    "powershell.codeFormatting.useConstantStrings": true,
-    "powershell.powerShellAdditionalExePaths": [
-        {
-            "exePath": "W:\\PowerShell-7.1.3-win-x64\\pwsh.exe",
-            "versionName": "Powershell 7.1.3"
-        }
-    
-    ],
-    // "powershell.developer.editorServicesLogLevel": "Diagnostic"
-    "powershell.powerShellDefaultVersion": "Powershell 7.1.3",
-    "powershell.integratedConsole.useLegacyReadLine": false,
-    "remote.SSH.configFile": "W:\\.ssh\\config",
-    "remote.SSH.localServerDownload": "auto",
-    "remote.SSH.showLoginTerminal": true,
-    "remote.SSH.enableX11Forwarding": false,
-    "remote.SSH.useLocalServer": false,
-    "remote.SSH.useFlock": false,
-    "remote.SSH.enableDynamicForwarding": true,
-    "remote.SSH.logLevel": "debug",
-    "remote.SSH.remotePlatform": {
-        "xxxxxxxx": "linux",
-        "yyyyyyyyyyyyyyyyyyyyyyyy": "windows"
-    },
-    "security.workspace.trust.untrustedFiles": "open",
-    "window.zoomLevel": -1
-}```
+    "update.enableWindowsBackgroundUpdates": false,
+    "update.mode": "manual",
+    "window.zoomLevel": -1,
+}
+```
 ***
 ## Offline Mode
 #### Below settings can be currently used to enter an offline mode
@@ -223,8 +239,6 @@ Enable native bracket matching:
 ***
 Microsoft.VSCode_profile.ps1
 ```posh
-#region Register VSCODE functions
-
 # HELP: shift + alt + S to get a list of available registered functions.
 # REF: https://jdhitsolutions.com/blog/powershell/5907/extending-vscode-with-powershell/
 # REF: https://github.com/PowerShell/PowerShellEditorServices/blob/master/docs/guide/extensions.md
@@ -232,14 +246,23 @@ Microsoft.VSCode_profile.ps1
 Write-Verbose 'Defining VSCode additions'
 $ScriptBlock = {
     Param( $Context )
-    $Prompt = 'TODO'
     $WShell = New-Object -ComObject wscript.shell
     # $WShell.SendKeys('^d')
     $WShell.SendKeys('+^1')
     Write-Host ''
+    do {
+        Write-Host '[1] TODO - [2] NOTE - [3] DEBUG'
+        $Selection = Read-Host 'Please make a selection'
+        $Prompt = switch ($selection) {
+            '1' { 'TODO' } 
+            '2' { 'NOTE' } 
+            '3' { 'DEBUG' } 
+        }
+    }
+    until ($Selection -in 1..3)
     $Item = Read-Host -Prompt $Prompt
     $WShell.SendKeys('^d')
-    $Todo = "# [$(Get-Date -Format 'MMM dd HH:mm:ss')] TODO: $Item [XX]"
+    $Todo = "# [$(Get-Date -Format 'MMM dd HH:mm:ss')] ${Prompt}: $Item [JR]"
     $Context.CurrentFile.InsertText($Todo)
 }
 $RegistrationParameters = @{
