@@ -221,6 +221,39 @@ Enable native bracket matching:
 }
 ```
 ***
+Microsoft.VSCode_profile.ps1
+```posh
+#region Register VSCODE functions
+
+# HELP: shift + alt + S to get a list of available registered functions.
+# REF: https://jdhitsolutions.com/blog/powershell/5907/extending-vscode-with-powershell/
+# REF: https://github.com/PowerShell/PowerShellEditorServices/blob/master/docs/guide/extensions.md
+
+Write-Verbose 'Defining VSCode additions'
+$ScriptBlock = {
+    Param( $Context )
+    $Prompt = 'TODO'
+    $WShell = New-Object -ComObject wscript.shell
+    # $WShell.SendKeys('^d')
+    $WShell.SendKeys('+^1')
+    Write-Host ''
+    $Item = Read-Host -Prompt $Prompt
+    $WShell.SendKeys('^d')
+    $Todo = "# [$(Get-Date -Format 'MMM dd HH:mm:ss')] TODO: $Item [XX]"
+    $Context.CurrentFile.InsertText($Todo)
+}
+$RegistrationParameters = @{
+    Name           = 'Insert.ToDo'
+    DisplayName    = 'Insert ToDo'
+    ScriptBlock    = $ScriptBlock
+    SuppressOutput = $false
+}
+Register-EditorCommand @RegistrationParameters
+#endregion Register VSCODE functions
+
+```
+
+***
 ## Links
 
 [Performance-Issues](https://github.com/Microsoft/vscode/wiki/Performance-Issues)
