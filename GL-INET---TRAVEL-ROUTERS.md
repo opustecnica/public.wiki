@@ -52,7 +52,37 @@ config service 'switch_button'
 
 [First Time Setup](https://docs.gl-inet.com/en/3/setup/slate/first-time_setup/)
 ---
+## AX1800
 
+___/etc/rc.button/switch___
+
+___/etc/gl-switch.d/wireless.sh___
+
+
+```bash
+#!/bin/sh
+
+action=$1
+
+if [ "$action" = "on" ];then
+        uci set wireless.@wifi-iface[0].disabled=0 # 5
+        uci set wireless.@wifi-iface[1].disabled=0 # 2.4
+        uci set wireless.@wifi-iface[2].disabled=1 # 5 Guest
+        uci set wireless.@wifi-iface[3].disabled=1 # 2.4 Guest
+        # uci set wireless.@wifi-iface[4].disabled=1 # Repeater/WWAN
+fi
+
+if [ "$action" = "off" ];then
+        uci set wireless.@wifi-iface[0].disabled=1 # 5.0
+        uci set wireless.@wifi-iface[1].disabled=1 # 2.4
+        uci set wireless.@wifi-iface[2].disabled=1 # 5.0 Guest
+        uci set wireless.@wifi-iface[3].disabled=1 # 2.4 Guest
+        # uci set wireless.@wifi-iface[4].disabled=1 # Repeater/WWAN
+fi
+uci commit wireless
+wifi
+```
+---
 ## OpenWRT
 
 * [Buttons Configuration](https://openwrt.org/docs/guide-user/hardware/hardware.button)
