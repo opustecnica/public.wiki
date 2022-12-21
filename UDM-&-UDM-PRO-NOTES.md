@@ -95,3 +95,42 @@ To add a domain exception to the white list:
 # To apply the exception to any segment, simply omit the third parameter to make the configuration "GLOBAL":
 /usr/share/ubios-udapi-server/utm/bin/ubios-dns-filter-whitelist.sh add youtu.be 
 ``` 
+## Wireguard Install
+
+### Requirements
+1. [wireguard-kmod](https://github.com/tusc/wireguard-kmod)
+2. [on-boot-script](https://github.com/boostchicken-dev/udm-utilities/tree/master/on-boot-script)
+
+### Installation
+1. Follow installation instructions for on-boot-script
+2. Follow installation instructions for wireguard-kmod
+3. Configure Wireguard
+```bash
+# generate a private/public key pair
+cd /etc/wireguard
+mkdir server_keys
+wg genkey | tee privatekey | wg pubkey > publickey
+# view keys
+cat publickey
+cat privatekey
+# create wg0.conf
+cp /etc/wireguard/wg0.conf.sample /etc/wireguard/wg0.conf
+vim /etc/wireguard/wg0.conf
+# modify as needed - replace <private key>
+```
+4. Verify on-boot-script is enabled
+```bash
+# enter the unifi-os shell:
+unifi-os shell
+# check udm-boot status with:
+systemctl status udm-boot
+# if not enabled, run:
+systemctl enable udm-boot
+# verify output:
+systemctl status udm-boot.service
+exit
+```
+5. Automate wg0 interface up
+```bash
+echo "wg-quick up wg0" >> /mnt/data/on_boot.d/xx-setup_wireguard.sh
+```
