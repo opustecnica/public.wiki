@@ -13,6 +13,13 @@ https://docs.microsoft.com/en-us/windows/wsl/wsl-config#set-wsl-launch-settings
 https://medium.com/@gulfsteve/hacking-with-wsl2-ede3e649e08d
 https://github.com/shayne/wsl2-hacks
 
+## WSL2 Distribution Upgrade
+```bash
+sudo apt update && sudo apt upgrade
+# restart Ubuntu
+sudo do-release-upgrade
+```
+
 ## SSH  
 ```bash
 # Copy pub key
