@@ -50,6 +50,7 @@ sudo apt-get install -y powershell
 # Start PowerShell
 pwsh
 ```
+## Powershell Remote Session
 
 ```bash
 sudo vim /etc/ssh/sshd_config
