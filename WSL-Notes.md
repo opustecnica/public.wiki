@@ -1,5 +1,6 @@
 ## USB Storage on WSL2
 [USB-Storage-on-WSL2](https://github.com/jovton/USB-Storage-on-WSL2)
+[wsl2-mount-disk](https://learn.microsoft.com/en-us/windows/wsl/wsl2-mount-disk)
 
 ## Install WSL2
 https://docs.microsoft.com/en-us/windows/wsl/install-win10#step-4---download-the-linux-kernel-update-package
