@@ -34,7 +34,10 @@ Set-ItemProperty -Path HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\
 New-Item -Path HKCU:\Software\Policies\Microsoft\Windows\Explorer
 Set-ItemProperty -Path HKCU:\Software\Policies\Microsoft\Windows\Explorer -Name DisableSearchBoxSuggestions -Type DWord -Value 1
 ```
-
+8. Removes Chat from the Taskbar
+```
+New-ItemProperty 'HKLM:\Default\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'TaskbarMn' -Value '0' -PropertyType Dword
+```
 ---
 ## Explorer
 1. **TaskBar Notification Settings**
