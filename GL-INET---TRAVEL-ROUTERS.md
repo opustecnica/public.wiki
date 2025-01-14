@@ -54,6 +54,12 @@ config service 'switch_button'
 ---
 ## AX1800
 
+__Remember the GLI.Net routers do not have scp nor sftp.  CAT the files instead__
+
+```bash
+cat ./localfile.txt | ssh root@remote_host "cat > ~/remotefile.txt"
+```
+
 ___/etc/rc.button/switch___
 
 ```bash
