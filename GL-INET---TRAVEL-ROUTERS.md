@@ -146,6 +146,8 @@ wifi
 cat /etc/config/wireless
 # OR
 uci show wireless
+# OR 
+uci show wireless.@wifi-iface[0]
 # config files 
 ls -las /etc/config
 ```
