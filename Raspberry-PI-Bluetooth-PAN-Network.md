@@ -10,24 +10,33 @@ sudo apt-get install bluez-tools
 ```
 Create the following files:
 
-```sudo vim /etc/systemd/network/pan0.netdev```
+```
+sudo vim /etc/systemd/network/pan0.netdev
+```
 
 ```
 [NetDev]
 Name=pan0
 Kind=bridge
 ```
-```sudo vim /etc/systemd/network/pan0.network```
+```
+sudo vim /etc/systemd/network/pan0.network
+```
 
 ```
 [Match]
 Name=pan0
 
 [Network]
-Address=172.20.1.1/24
-DHCPServer=yes
+# Address=172.20.1.1/24
+# DHCPServer=yes
+DHCP=yes
+LinkLocalAddressing=yes
 ```
-```sudo vim /etc/systemd/system/bt-agent.service```
+
+```
+sudo vim /etc/systemd/system/bt-agent.service
+```
 
 ```
 [Unit]
@@ -41,7 +50,9 @@ Type=simple
 WantedBy=multi-user.target
 ```
 #### If authentication is desired, alter the above configuration file like this:
-```sudo vim /etc/systemd/system/bt-agent.service```
+```
+sudo vim /etc/systemd/system/bt-agent.service
+```
 
 ```
 [Unit]
@@ -66,7 +77,9 @@ XX:XX:XX:XX:XX:XX 1234
 * 1234
 ```
 
-```sudo vim /etc/systemd/system/bt-network.service```
+```
+sudo vim /etc/systemd/system/bt-network.service
+```
 
 ```
 [Unit]
@@ -101,3 +114,11 @@ If disabled, we can use:
 1.  ```rfkill unblock wifi/bluetooth```
 2.  ```sudo raspi-config nonint do_wifi_country XX```
 3.  ```sudo raspi-config```
+
+# How to remove paired computer
+To remove a paired computer from your Raspberry Pi, you can use the remove command in the ___bluetoothctl___ utility. 
+Here's how to do it:
+1.  Open the terminal on your Raspberry Pi.
+2.  Type ___bluetoothctl___ to start the Bluetooth command line interface.
+3.  List your paired devices by typing ___paired___.
+4.  Execute the command ___remove <MAC_address>___ to unpair a device.
