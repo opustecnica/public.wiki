@@ -1,3 +1,17 @@
+# Share FS across Distributions
+Put the following in ~/.profile (well technically my .bash_profile).
+```
+if [[ -n "${WSL_DISTRO_NAME}" ]]; then
+   if [[ -d "/mnt/wsl/${WSL_DISTRO_NAME}" ]]; then
+      ls "/mnt/wsl/${WSL_DISTRO_NAME}"
+   else 
+      mkdir "/mnt/wsl/${WSL_DISTRO_NAME}"
+      # note the terminating / on the directory name below!
+      wsl.exe -d ${WSL_DISTRO_NAME} -u root mount --bind / "/mnt/wsl/${WSL_DISTRO_NAME}/"
+   fi
+fi
+```
+---
 # Upgrade WSL Ubuntu to 24.04
 Upgrading your Ubuntu distribution on Windows Subsystem for Linux (WSL) to version 24.04 can be done either via an in-place upgrade or a fresh installation. 
 Below are the steps for both methods.
