@@ -1,3 +1,87 @@
+# Upgrade WSL Ubuntu to 24.04
+Upgrading your Ubuntu distribution on Windows Subsystem for Linux (WSL) to version 24.04 can be done either via an in-place upgrade or a fresh installation. 
+Below are the steps for both methods.
+
+## In-Place Upgrade
+
+This method upgrades your existing Ubuntu instance while retaining files and configurations.
+
+#### Step 1: Backup Your Current Instance
+
+Before upgrading, create a backup to avoid data loss:
+```
+wsl --export Ubuntu-22.04 C:\backups\Ubuntu_22_04.tar
+```
+#### Step 2: Update Current System
+
+Open your WSL instance:
+```
+wsl -d Ubuntu
+```
+Update and upgrade packages:
+```
+sudo apt update && sudo apt upgrade -y
+```
+#### Step 3: Enable Release Upgrades
+
+Edit the release-upgrades configuration file:
+```
+sudo nano /etc/update-manager/release-upgrades
+```
+Change ***Prompt=never*** to ***Prompt=lts***, then save and exit.
+
+#### Step 4: Upgrade to 24.04
+
+Run the following commands sequentially:
+
+Upgrade to the next intermediate release (if needed):
+```
+sudo do-release-upgrade
+```
+Upgrade to Ubuntu 24.04:
+```
+sudo do-release-upgrade -d
+```
+#### Step 5: Restart WSL
+
+Terminate and restart the instance:
+```
+wsl --terminate Ubuntu
+wsl -d Ubuntu
+```
+Verify the upgrade:
+```
+lsb_release -a
+```
+
+## Fresh Installation
+
+This method installs a clean version of Ubuntu 24.04.
+
+#### Step 1: Install from Microsoft Store
+
+Open the Microsoft Store.
+
+Search for ***"Ubuntu 24.04 LTS"*** and click Get.
+
+Launch the new instance and configure it.
+
+#### Step 2: Migrate Data
+
+Copy files from your old instance using tar or manually transfer them.
+
+Best Practices
+
+Always back up your data before upgrading.
+
+Use the in-place upgrade if you need to retain configurations; otherwise, opt for a fresh installation for a clean slate.
+
+Ensure WSL is updated by running:
+```
+wsl --update
+```
+By following these steps, you can successfully upgrade your WSL Ubuntu to version 24.04!
+---
 ## USB Storage on WSL2
 [USB-Storage-on-WSL2](https://github.com/jovton/USB-Storage-on-WSL2)
 [wsl2-mount-disk](https://learn.microsoft.com/en-us/windows/wsl/wsl2-mount-disk)
