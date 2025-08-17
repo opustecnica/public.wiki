@@ -107,7 +107,33 @@ Finally to pair, run:
 
 ```
 sudo bt-adapter --set Discoverable 1
+```
+```
+sudo bt-adapter
+Usage:
+  bt-adapter [OPTION…] - a bluetooth adapter manager
 
+Version UNKNOWN
+
+Help Options:
+  -h, --help                   Show help options
+
+Application Options:
+  -l, --list                   List all available adapters
+  -a, --adapter=<name|mac>     Adapter Name or MAC
+  -i, --info                   Show adapter info
+  -d, --discover               Discover remote devices
+  -s, --set                    Set adapter property
+
+Set Options:
+  --set <property> <value>
+  Where `property` is one of:
+     Alias
+     Discoverable
+     DiscoverableTimeout
+     Pairable
+     PairableTimeout
+     Powered
 ```
 ```bash
 #!/usr/bin/bash
