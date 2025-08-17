@@ -199,4 +199,4 @@ Here's how to do it:
 1.  Open the terminal on your Raspberry Pi.
 2.  Type ___bluetoothctl___ to start the Bluetooth command line interface.
 3.  List your paired devices by typing ___devices___. (___sudo bluetoothctl devices___)
-4.  Execute the command ___remove <MAC_address>___ to unpair a device. (___sudo bluetoothctl  <MAC_address>___)
+4.  Execute the command ___remove <MAC_address>___ to unpair a device. (___sudo bluetoothctl remove <MAC_address>___)
