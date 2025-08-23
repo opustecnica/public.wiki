@@ -1,3 +1,107 @@
+---
+## AX1800
+
+__Remember the GLI.Net routers do not have scp nor sftp.  CAT the files instead__
+
+```bash
+cat ./localfile.txt | ssh root@remote_host "cat > ~/remotefile.txt"
+```
+
+___/etc/rc.button/switch___
+
+```bash
+#!/bin/sh
+. /lib/functions/gl_util.sh
+
+logger -t "gl-switch" "$BUTTON ${ACTION}"
+
+action=off
+
+[ "$ACTION" = "pressed" ] && action=on
+
+[ -e /proc/gl-hw-info/screen -a -z "$SERVICE" ] && {
+    /usr/bin/screen_disp_switch $action
+}
+
+func=$(uci -q get switch-button.@main[0].func) || {
+    logger -t "gl-switch" "no config"
+    exit 0
+}
+
+[ -x /etc/gl-switch.d/$func.sh ] || {
+    logger -t "gl-switch" "/etc/gl-switch.d/$func.sh can't be exec"
+    exit 0
+}
+
+[ $(ubus call repeater status | jsonfilter -e "@.portal") = true ] && conflict=1
+[ $(uci -q get mptun.global.enable) = "1" ] && conflict=1
+
+if [ "$action" = "on" ]; then
+    if [ "$func" = "wireguard" ]; then
+      [ "$conflict" = "1" ] && exit 0 || mcu_send_message "Turning WG ON" "wireguard"
+    elif [ "$func" = "openvpn" ]; then
+      [ "$conflict" = "1" ] && exit 0 || mcu_send_message "Turning OVPN ON" "openvpn"
+    elif [ "$func" = "tor" ]; then
+      [ "$conflict" = "1" ] && exit 0 || mcu_send_message "Turning TOR ON"
+    elif [ "$func" = "adguardhome" ]; then
+      [ "$conflict" = "1" ] && exit 0
+    elif [ "$func" = "wireless" ]; then
+      [ "$conflict" = "1" ] && exit 0 || mcu_send_message "Turning WIRELESS ON" "Wireless"
+    fi
+elif [ "$action" = "off" ]; then
+    if [ "$func" = "wireguard" ]; then
+      mcu_send_message "Turning WG OFF" "wireguard"
+    elif [ "$func" = "openvpn" ]; then
+      mcu_send_message "Turning OVPN OFF" "openvpn"
+    elif [ "$func" = "tor" ]; then
+      mcu_send_message "Turning TOR OFF"
+    elif [ "$func" = "wireless" ]; then
+      mcu_send_message "Turning WIRELESS OFF" "Wireless"
+    fi
+fi
+
+flock /var/lock/gl-switch.lock "/etc/gl-switch.d/$func.sh" $action &
+```
+
+___/etc/gl-switch.d/wireless.sh___
+
+
+```bash
+#!/bin/sh
+
+. /lib/functions/gl_util.sh
+
+action=$1
+
+if [ "$action" = "on" ];then
+        uci set wireless.@wifi-iface[0].disabled=0 # 2.4
+        uci set wireless.@wifi-iface[1].disabled=0 # 5
+        uci set wireless.@wifi-iface[2].disabled=1 # 2.4 Guest
+        uci set wireless.@wifi-iface[3].disabled=1 # mlo
+        uci set wireless.@wifi-iface[4].disabled=1 # mlo Guest
+        uci set wireless.@wifi-iface[5].disabled=1 # 5 Guest
+        uci set wireless.@wifi-iface[6].disabled=1 # mlo
+        uci set wireless.@wifi-iface[7].disabled=1 # mlo Guest
+        # uci set wireless.@wifi-iface[8].disabled=0 # Repeater
+fi
+
+if [ "$action" = "off" ];then
+        uci set wireless.@wifi-iface[0].disabled=1 # 2.4
+        uci set wireless.@wifi-iface[1].disabled=1 # 5
+        uci set wireless.@wifi-iface[2].disabled=1 # 2.4 Guest
+        uci set wireless.@wifi-iface[3].disabled=1 # mlo
+        uci set wireless.@wifi-iface[4].disabled=1 # mlo Guest
+        uci set wireless.@wifi-iface[5].disabled=1 # 5 Guest
+        uci set wireless.@wifi-iface[6].disabled=1 # mlo
+        uci set wireless.@wifi-iface[7].disabled=1 # mlo Guest
+        # uci set wireless.@wifi-iface[8].disabled=0 # Repeater
+fi
+uci commit wireless
+wifi
+```
+---
+
+
 ## GL-MT1300 - Beryl - 
 
 #### Add Function to Side Button
