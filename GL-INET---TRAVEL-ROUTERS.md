@@ -1,5 +1,17 @@
 ---
-## AX1800
+## BE3600
+
+__Preserve Data Across Updates__
+```cat /etc/sysupgrade.conf```
+```bash
+## This file contains files and directories that should
+## be preserved during an upgrade.
+
+# /etc/example.conf
+# /etc/openvpn/
+/etc/config/gl_nas/
+/root/
+```
 
 __Remember the GLI.Net routers do not have scp nor sftp.  CAT the files instead__
 
